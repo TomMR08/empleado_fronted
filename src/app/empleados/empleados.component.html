@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Lista de Empleados</h2>
+
+  <!-- Filtro de estado -->
+  <div class="filtros">
+    <button (click)="filtrar('todos')" [class.activo]="filtroActual === 'todos'">Todos</button>
+    <button (click)="filtrar('activos')" [class.activo]="filtroActual === 'activos'">Activos</button>
+    <button (click)="filtrar('inactivos')" [class.activo]="filtroActual === 'inactivos'">Inactivos</button>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="mensajeError" class="toast-error">
+     {{ mensajeError }}
+  </div>
+
+  <!-- Tabla dinámica -->
+  <table>
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Cargo</th>
+        <th>Estado</th>
+        <th>Salario</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of empleadosFiltrados">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.nombre }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.cargo }}</td>
+        <td>{{ emp.activo ? 'Activo' : 'Inactivo' }}</td>
+        <td>{{ emp.salario | currency:'USD' }}</td>
+        <td>
+          <button (click)="editarEmpleado(emp)"> Editar</button>
+          <button (click)="eliminarEmpleado(emp.id!)"> Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
